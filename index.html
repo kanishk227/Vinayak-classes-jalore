@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinayak Classes Jalore | Student & Parent Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden" x-data="vinayakPortal()">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-xs">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-orange-600 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-orange-200">V</div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">Vinayak Classes</span>
+                    <p class="text-[10px] font-bold tracking-widest text-slate-400 uppercase -mt-1">Jalore</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-semibold text-slate-600 text-sm">
+                <a href="#hero" class="hover:text-orange-600 transition-colors">Home</a>
+                <a href="#portal" class="hover:text-orange-600 transition-colors">Enquiry Dashboard</a>
+                <a href="#courses" class="hover:text-orange-600 transition-colors">Our Programs</a>
+            </div>
+            <a href="#portal" class="bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md hover:shadow-orange-200 transition-all duration-300 hover:-translate-y-0.5">
+                Parent Desk
+            </a>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-orange-50/40 via-white to-slate-50 px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-orange-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center z-10 space-y-8" 
+             x-init="setTimeout(() => showHero = true, 100)" x-data="{ showHero: false }">
+            <div class="inline-flex items-center gap-2 bg-orange-50 border border-orange-100 text-orange-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-700 transform"
+                 :class="showHero ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'">
+                <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+                Admissions open for 2026 - 2027 Academic Batches
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight transition-all duration-1000 delay-200 transform"
+                :class="showHero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+                Shaping Foundations,<br>
+                <span class="bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent">Targeting Selection.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 font-normal leading-relaxed transition-all duration-1000 delay-400 transform"
+               :class="showHero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+                Jalore's premier institute offering an integrated learning roadmap from <strong>Class 1st to 12th</strong> alongside dedicated coaching for engineering, medical, and competitive foundation exams.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-1000 delay-600 transform"
+                 :class="showHero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
+                <a href="#portal" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 rounded-2xl font-bold shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    Check School Portal
+                </a>
+                <a href="#courses" class="w-full sm:w-auto bg-white border border-slate-200 hover:border-slate-300 text-slate-700 px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:bg-slate-50">
+                    View Course Structures
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="portal" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Smart Enquiry Dashboard</h2>
+            <p class="text-slate-500 text-sm sm:text-base">Instant access panel for parents and students to monitor live schedules, structured breaks, and individual records.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-100 shadow-2xl shadow-slate-200/60 overflow-hidden grid grid-cols-1 lg:grid-cols-4 min-h-[650px]">
+            
+            <div class="bg-slate-900 p-6 sm:p-8 text-white flex flex-col justify-between border-r border-slate-800">
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400">Control Panel</span>
+                        <h3 class="text-lg font-bold mt-0.5">Enquiry System</h3>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <button @click="activeTab = 'timetable'" 
+                                :class="activeTab === 'timetable' ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/30' : 'text-slate-400 hover:bg-slate-800/60 hover:text-white'"
+                                class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200">
+                            <span class="text-lg">📅</span> Class Timetables
+                        </button>
+                        <button @click="activeTab = 'attendance'" 
+                                :class="activeTab === 'attendance' ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/30' : 'text-slate-400 hover:bg-slate-800/60 hover:text-white'"
+                                class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200">
+                            <span class="text-lg">📊</span> Attendance Track
+                        </button>
+                        <button @click="activeTab = 'vacations'" 
+                                :class="activeTab === 'vacations' ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/30' : 'text-slate-400 hover:bg-slate-800/60 hover:text-white'"
+                                class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200">
+                            <span class="text-lg">🏖️</span> Vacation Calendar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
+                    <p class="font-medium text-slate-300">📍 Jalore, Rajasthan</p>
+                    <p>Academic Sync: 2026-27</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 p-6 sm:p-10 md:p-12 bg-white flex flex-col justify-between">
+                
+                <div x-show="activeTab === 'timetable'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                        <div>
+                            <h4 class="text-2xl font-bold text-slate-900">Academic & Competitive Timetables</h4>
+                            <p class="text-xs sm:text-sm text-slate-500">Pick any segment from Primary up to Competitive Exam configurations.</p>
+                        </div>
+                        <select x-model="selectedClass" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all cursor-pointer">
+                            <optgroup label="Schooling Segment">
+                                <option value="1-5">Classes 1st - 5th (Primary)</option>
+                                <option value="6-8">Classes 6th - 8th (Middle)</option>
+                                <option value="9-10">Classes 9th - 10th (Secondary)</option>
+                                <option value="11-12">Classes 11th - 12th (Senior Sec.)</option>
+                            </optgroup>
+                            <optgroup label="Competitive Batches">
+                                <option value="JEE-NEET">IIT-JEE / NEET Target Batch</option>
+                                <option value="COMP-FOUNDATION">Pre-Foundation (Olympiads/NTSE)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-100 shadow-xs">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-slate-50/70 border-b border-slate-100">
+                                    <th class="p-4 font-bold text-slate-600 text-xs uppercase tracking-wider">Timing</th>
+                                    <th class="p-4 font-bold text-slate-600 text-xs uppercase tracking-wider">Mon</th>
+                                    <th class="p-4 font-bold text-slate-600 text-xs uppercase tracking-wider">Tue</th>
+                                    <th class="p-4 font-bold text-slate-600 text-xs uppercase tracking-wider">Wed</th>
+                                    <th class="p-4 font-bold text-slate-600 text-xs uppercase tracking-wider">Thu</th>
+                                    <th class="p-4 font-bold text-slate-600 text-xs uppercase tracking-wider">Fri</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+                                <template x-for="slot in timetables[selectedClass]">
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="p-4 font-bold text-orange-600 bg-orange-50/20 text-xs" x-text="slot.time"></td>
+                                        <td class="p-4" x-text="slot.mon"></td>
+                                        <td class="p-4" x-text="slot.tue"></td>
+                                        <td class="p-4" x-text="slot.wed"></td>
+                                        <td class="p-4" x-text="slot.thu"></td>
+                                        <td class="p-4" x-text="slot.fri"></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div x-show="activeTab === 'attendance'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-8">
+                    <div class="border-b border-slate-100 pb-6">
+                        <h4 class="text-2xl font-bold text-slate-900">Child Attendance Monitor</h4>
+                        <p class="text-xs sm:text-sm text-slate-500">Provide your assigned student registration code below to retrieve updated records.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-md">
+                        <input type="text" x-model="studentIdSearch" placeholder="Try registration keys: VNK402 or VNK905" class="flex-1 bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all">
+                        <button @click="searchStudent()" class="bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold px-6 py-3 rounded-xl transition-all shadow-md shadow-orange-100 shrink-0">
+                            Pull Records
+                        </button>
+                    </div>
+
+                    <div x-show="attendanceError" x-cloak class="p-4 bg-rose-50 border border-rose-100 rounded-xl text-rose-700 text-sm flex items-center gap-2">
+                        <span>⚠️</span> Roll number / Student ID not recognized. Query <strong>VNK402</strong> or <strong>VNK905</strong> for simulator profiles.
+                    </div>
+
+                    <div x-show="studentAttendance" x-cloak class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-6 rounded-2xl">
+                            <span class="text-xs uppercase tracking-wider text-emerald-700 font-bold">Attendance Average</span>
+                            <p class="text-4xl font-extrabold text-emerald-900 mt-2" x-text="studentAttendance?.rate"></p>
+                            <p class="text-xs text-emerald-600 mt-1">Status: Excellent standing</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-100 p-6 rounded-2xl">
+                            <span class="text-xs uppercase tracking-wider text-slate-500 font-bold">Days Attended</span>
+                            <p class="text-4xl font-extrabold text-slate-900 mt-2" x-text="studentAttendance?.present"></p>
+                            <p class="text-xs text-slate-500 mt-1">Current Session Logs</p>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-6 rounded-2xl">
+                            <span class="text-xs uppercase tracking-wider text-rose-700 font-bold">Unattended Days</span>
+                            <p class="text-4xl font-extrabold text-rose-900 mt-2" x-text="studentAttendance?.absent"></p>
+                            <p class="text-xs text-rose-600 mt-1">Absences noted</p>
+                        </div>
+
+                        <div class="md:col-span-3 bg-slate-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h5 class="font-bold text-base" x-text="'Student Name: ' + studentAttendance?.name"></h5>
+                                <p class="text-xs text-slate-400 mt-0.5" x-text="'Allocated Division: ' + studentAttendance?.grade"></p>
+                            </div>
+                            <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 text-[10px] font-bold px-3 py-1.5 rounded-md uppercase tracking-wider self-start sm:self-auto">
+                                Secure Identity Verified
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div x-show="activeTab === 'vacations'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-8">
+                    <div class="border-b border-slate-100 pb-6">
+                        <h4 class="text-2xl font-bold text-slate-900">Vacations & Planned Holidays</h4>
+                        <p class="text-xs sm:text-sm text-slate-500">Scheduled breaks for Vinayak Classes School and Competitive batch divisions.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <template x-for="vaca in vacations">
+                            <div class="bg-white border border-slate-100 hover:border-slate-200/80 p-6 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-2xl shrink-0" x-text="vaca.icon"></div>
+                                <div class="space-y-1">
+                                    <h5 class="font-bold text-slate-900 text-base" x-text="vaca.title"></h5>
+                                    <p class="text-xs font-bold text-orange-600" x-text="vaca.date"></p>
+                                    <p class="text-sm text-slate-500 leading-normal" x-text="vaca.desc"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+                    <p class="flex items-center gap-2 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Vinayak Information Systems Operational
+                    </p>
+                    <p>Live Server Sync Validated</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="bg-slate-950 text-white py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Institutional Framework</span>
+                <h3 class="text-3xl md:text-4xl font-extrabold tracking-tight">Structured Programs At Vinayak</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-900 border border-slate-800/80 p-8 rounded-2xl space-y-4 hover:border-slate-700 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-600/10 text-orange-500 flex items-center justify-center text-2xl group-hover:bg-orange-600 group-hover:text-white transition-all">🎒</div>
+                    <h4 class="text-xl font-bold">Primary & Middle (1st - 8th)</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Developing core values, strong conceptual basics in math/sciences, and creative logical alignment skills early on.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800/80 p-8 rounded-2xl space-y-4 hover:border-slate-700 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-600/10 text-orange-500 flex items-center justify-center text-2xl group-hover:bg-orange-600 group-hover:text-white transition-all">🔬</div>
+                    <h4 class="text-xl font-bold">Board Preparation (9th - 12th)</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">In-depth coverage of school syllabi, dedicated board test-series patterns, and absolute conceptual clarity across all elective streams.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800/80 p-8 rounded-2xl space-y-4 hover:border-slate-700 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-600/10 text-orange-500 flex items-center justify-center text-2xl group-hover:bg-orange-600 group-hover:text-white transition-all">🎯</div>
+                    <h4 class="text-xl font-bold">Competitive Coaching Vertical</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Exclusive daily matrices targeting IIT-JEE, NEET, and pre-foundation preparation maps supervised by elite field faculties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function vinayakPortal() {
+            return {
+                // States variables 
+                activeTab: 'timetable',
+                selectedClass: '11-12',
+                studentIdSearch: '',
+                studentAttendance: null,
+                attendanceError: false,
+
+                // Comprehensive Mock Database
+                timetables: {
+                    '1-5': [
+                        { time: '08:30 AM', mon: 'Basic Math', tue: 'English Read', wed: 'Environmental Sci', thu: 'Basic Math', fri: 'Storytelling' },
+                        { time: '10:15 AM', mon: 'Grammar Study', tue: 'Drawing Class', wed: 'Arithmetic Puzzle', thu: 'Moral Values', fri: 'General Games' },
+                        { time: '12:00 PM', mon: 'Hindi Writing', tue: 'EVS Activities', wed: 'Hindi Literature', thu: 'Craft Project', fri: 'Weekly Test Basic' }
+                    ],
+                    '6-8': [
+                        { time: '08:30 AM', mon: 'Mathematics', tue: 'General Science', wed: 'English Grammar', thu: 'Mathematics', fri: 'Social Science' },
+                        { time: '10:15 AM', mon: 'Sanskrit Study', tue: 'Social Science', wed: 'Physics Intro', thu: 'Hindi Literature', fri: 'Computer Lab' },
+                        { time: '12:00 PM', mon: 'Chemistry Prep', tue: 'Creative Arts', wed: 'Geometry Sync', thu: 'English Text', fri: 'Sports Drill' }
+                    ],
+                    '9-10': [
+                        { time: '08:00 AM', mon: 'Advanced Algebra', tue: 'Physics Basics', wed: 'Social Studies', thu: 'Advanced Algebra', fri: 'Chemistry Concepts' },
+                        { time: '09:45 AM', mon: 'English Core', tue: 'Biology Fundamental', wed: 'Hindi Secondary', thu: 'Social Studies', fri: 'Lab Experiments' },
+                        { time: '11:30 AM', mon: 'Geometry Drill', tue: 'Information Tech', wed: 'Physics Lab', thu: 'English Writing', fri: 'Weekly Evaluation' }
+                    ],
+                    '11-12': [
+                        { time: '08:00 AM', mon: 'Physics Core', tue: 'Chemistry Theory', wed: 'Calculus Math / Bio', thu: 'Physics Core', fri: 'English Elective' },
+                        { time: '09:45 AM', mon: 'Organic Chemistry', tue: 'Mechanics / Genetics', wed: 'Calculus Math / Bio', thu: 'Physical Ed.', fri: 'Doubt Cleanses' },
+                        { time: '11:30 AM', mon: 'Inorganic Chem', tue: 'English Elective', wed: 'Problem Set Matrix', thu: 'Organic Chemistry', fri: 'Board Mock Session' }
+                    ],
+                    'JEE-NEET': [
+                        { time: '07:30 AM', mon: 'HC Verma Physics Mod', tue: 'Organic Reaction Mech', wed: 'Calculus Optimization', thu: 'HC Verma Physics Mod', fri: 'Plant Physiology / Math' },
+                        { time: '09:30 AM', mon: 'Physical Chemistry Numerical', tue: 'Electrostatics Advance', wed: 'Inorganic Trends Deep', thu: 'Complex Variables Math', fri: 'Mock Test Series Paper' },
+                        { time: '11:30 AM', mon: 'Rank Boosters Sheet', tue: 'Doubt Solving Desk', wed: 'NEET/JEE PYQs Analysis', thu: 'Daily Practice Sheet', fri: 'Performance Review' }
+                    ],
+                    'COMP-FOUNDATION': [
+                        { time: '08:30 AM', mon: 'Mental Ability Mat', tue: 'NTSE Stage-1 Prep', wed: 'Olympiad Math Module', thu: 'Mental Ability Mat', fri: 'Logical Reasoning Test' },
+                        { time: '10:30 AM', mon: 'Advanced Science Case', tue: 'Analytical Reasoning', wed: 'Social Dynamics NTSE', thu: 'Basic Coding Logic', fri: 'Open Quiz Competition' }
+                    ]
+                },
+
+                attendanceRecords: {
+                    'VNK402': { name: 'Rahul Sharma', grade: 'Class 10th (Secondary)', rate: '94.8%', present: 182, absent: 10 },
+                    'VNK905': { name: 'Priya Choudhary', grade: 'IIT-JEE Target Batch', rate: '97.2%', present: 208, absent: 6 }
+                },
+
+                vacations: [
+                    { icon: '☀️', title: 'Summer Solstice Break', date: 'May 15 - June 25, 2026', desc: 'Complete high-temperature recess break across all core school classes.' },
+                    { icon: '🪔', title: 'Deepawali Festive Break', date: 'November 05 - November 15, 2026', desc: 'Traditional mid-session celebratory holidays for students and non-teaching groups.' },
+                    { icon: '❄️', title: 'Winter Academic Recess', date: 'December 25, 2026 - January 05, 2027', desc: 'Brief winter seasonal assessment break. (Note: Special competitive batches may have adjusted times).' },
+                    { icon: '🌸', title: 'Holi Break', date: 'March 02 - March 05, 2027', desc: 'Short festival break ahead of primary and senior session terminal examinations.' }
+                ],
+
+                // Lifecycle hook
+                init() {
+                    this.studentAttendance = this.attendanceRecords['VNK402'];
+                },
+
+                // Analytical profile lookup engine
+                searchStudent() {
+                    const id = this.studentIdSearch.trim().toUpperCase();
+                    if (this.attendanceRecords[id]) {
+                        this.studentAttendance = this.attendanceRecords[id];
+                        this.attendanceError = false;
+                    } else {
+                        this.studentAttendance = null;
+                        this.attendanceError = true;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
